@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Teste - Verificação por Email</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width:700px; margin:24px auto; padding:0 12px; }
+    input, button { padding:8px; margin:6px 0; width:100%; box-sizing:border-box; }
+    form { margin-bottom: 18px; border:1px solid #eee; padding:12px; border-radius:8px; }
+    .ok { color: green; }
+    .err { color: red; }
+  </style>
+</head>
+<body>
+  <h1>Cadastro — Verificação por email</h1>
+  <form id="registerForm">
+    <h3>1) Registrar</h3>
+    <input id="regEmail" type="email" placeholder="email" required />
+    <input id="regPass" type="password" placeholder="senha (>=6)" required />
+    <button type="submit">Enviar código por email</button>
+  </form>
+  <div id="registerResult"></div>
+  <form id="verifyForm">
+    <h3>2) Verificar código</h3>
+    <input id="verEmail" type="email" placeholder="email usado no cadastro" required />
+    <input id="verCode" type="text" placeholder="código (6 dígitos)" required />
+    <button type="submit">Verificar e criar conta</button>
+  </form>
+  <div id="verifyResult"></div>
+  <script src="app.js"></script>
+</body>
+</html>
