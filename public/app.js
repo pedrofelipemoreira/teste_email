@@ -14,7 +14,7 @@ document.getElementById('registerForm').addEventListener('submit', async (e) => 
   const out = document.getElementById('registerResult');
   out.textContent = 'Enviando...';
   try {
-    const data = await postJson('/api/register', { email, password });
+    const data = await postJson('http://localhost:3000/api/register', { email, password });
     if (data.error) {
       out.innerHTML = `<div class="err">${data.error}</div>`;
     } else {
@@ -37,7 +37,7 @@ document.getElementById('verifyForm').addEventListener('submit', async (e) => {
   const out = document.getElementById('verifyResult');
   out.textContent = 'Verificando...';
   try {
-    const data = await postJson('/api/verify', { email, code });
+    const data = await postJson('http://localhost:3000/api/verify', { email, code });
     if (data.error) {
       out.innerHTML = `<div class="err">${data.error}</div>`;
     } else {

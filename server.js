@@ -93,6 +93,56 @@ app.post('/api/register', async (req, res) => {
   }
 });
 
+
+// --- Rota de verificação do código ---
+app.post('/api/verify', async (req, res) => {
+  try {
+    const email = String(req.body.email || '').trim().toLowerCase();
+    const code = String(req.body.code || '');
+
+    if (!email || !code) {
+      return res.status(400).json({ error: 'Email e código são obrigatórios.' });
+    }
+
+    // Buscar usuário pendente
+    const pending = await PendingUser.findOne({ email });
+    if (!pending) {
+      return res.status(400).json({ error: 'Nenhum código encontrado para este email.' });
+    }
+
+    // Verificar expiração
+    if (pending.expiresAt < new Date()) {
+      await PendingUser.deleteOne({ email });
+      return res.status(400).json({ error: 'Código expirado. Registre-se novamente.' });
+    }
+
+    // Verificar código
+    const valid = await bcrypt.compare(code, pending.codeHash);
+    if (!valid) {
+      pending.attempts++;
+      await pending.save();
+      return res.status(400).json({ error: 'Código incorreto.' });
+    }
+
+    // Criar usuário definitivo
+    const newUser = new User({
+      email: pending.email,
+      passwordHash: pending.passwordHash
+    });
+    await newUser.save();
+
+    // Apagar o registro pendente
+    await PendingUser.deleteOne({ email });
+
+    return res.json({ ok: true, message: 'Conta verificada e criada com sucesso!' });
+
+  } catch (err) {
+    console.error('Erro na verificação:', err);
+    return res.status(500).json({ error: 'Erro no servidor ao verificar código.' });
+  }
+});
+
+
 // --- Inicialização ---
 (async () => {
   try {
