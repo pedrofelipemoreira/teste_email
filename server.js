@@ -116,7 +116,7 @@ app.post('/api/verify', async (req, res) => {
       return res.status(400).json({ error: 'Código expirado. Registre-se novamente.' });
     }
 
-    // Verificar código
+    // Verificar código 
     const valid = await bcrypt.compare(code, pending.codeHash);
     if (!valid) {
       pending.attempts++;
